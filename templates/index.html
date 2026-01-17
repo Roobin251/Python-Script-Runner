@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Script Runner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <span>⚡</span> Universal Script Runner
+        </div>
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            System Ready
+        </div>
+    </header>
+
+    <main>
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-item active" data-target="view-tasks" title="Task Manager">
+                <span class="icon">📅</span>
+                <span class="label">Tasks</span>
+            </div>
+            <div class="nav-item" data-target="view-logs" title="Logs">
+                <span class="icon">📜</span>
+                <span class="label">Logs</span>
+            </div>
+            <div class="nav-item" data-target="view-files" title="Files">
+                <span class="icon">📁</span>
+                <span class="label">Files</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="content-area">
+
+            <!-- View 2: Runner (Inputs) -->
+            <div id="view-runner" class="view hidden">
+                <div class="panel">
+                    <div class="panel-header">Script Execution</div>
+                    <div class="runner-container">
+                        <div class="input-group">
+                            <label>Option A: Write Code</label>
+                            <textarea id="code-editor" placeholder="# Type your Python code here...
+import os
+
+# Example: Saving scraped data
+with open('data/result.txt', 'w') as f:
+    f.write('This is your scraped data!')
+
+print('Done! Check the Files tab.')
+" spellcheck="false"></textarea>
+                        </div>
+
+                        <div class="divider"><span>OR</span></div>
+
+                        <div class="input-group">
+                            <label>Option B: Upload File</label>
+                            <div class="file-upload-box">
+                                <input type="file" id="script-upload" accept=".py,.txt,.md,.js">
+                                <small>Supported: .py, .txt, .md</small>
+                            </div>
+                        </div>
+
+                        <div class="action-area">
+                            <button id="run-btn" class="btn btn-primary btn-large">
+                                ▶ Run Script
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 2: Logs -->
+            <div id="view-logs" class="view hidden">
+                <div class="panel">
+                    <div class="panel-header">
+                        Execution Logs
+                        <span id="clear-logs-btn" class="action-icon" title="Clear">⊘</span>
+                    </div>
+                    <div class="panel-body">
+                        <div id="logs-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 3: Files -->
+            <div id="view-files" class="view hidden">
+                <div class="panel">
+                    <div class="panel-header">
+                        Generated Data
+                        <button id="refresh-data-btn" class="action-icon">↻</button>
+                    </div>
+                    <div class="panel-body">
+                        <ul id="data-list" class="data-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 1: Task Manager (Home) -->
+            <div id="view-tasks" class="view active">
+                <div class="panel">
+                    <div class="panel-header">
+                        Task Manager
+                        <button id="refresh-tasks-btn" class="action-icon">↻</button>
+                    </div>
+                    <div class="panel-body" style="padding: 1.5rem; overflow-y: auto;">
+
+                        <!-- Create Task Section -->
+                        <div class="task-section">
+                            <h3>Schedule New Task</h3>
+                            <div class="task-creation-container">
+                                <div class="task-meta-inputs">
+                                    <input type="text" id="task-title" placeholder="Task Title" class="form-input">
+                                    <input type="datetime-local" id="task-time" class="form-input">
+                                </div>
+
+                                <div class="task-script-inputs">
+                                    <textarea id="task-script-content" class="code-input-small" placeholder="# Enter script to schedule...
+print('Scheduled Task Running')" spellcheck="false"></textarea>
+
+                                    <div class="file-action-row">
+                                        <label for="task-file-upload" class="upload-label">
+                                            📂 Load from File
+                                            <input type="file" id="task-file-upload" accept=".py,.txt,.md"
+                                                style="display: none;">
+                                        </label>
+                                        <button id="schedule-btn" class="btn btn-primary">Schedule Task</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="section-divider">
+
+                        <!-- Tasks List -->
+                        <div class="task-section">
+                            <h3>Scheduled Tasks</h3>
+                            <table class="task-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tasks-list-body">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr class="section-divider">
+
+                        <!-- Execution History -->
+                        <div class="task-section">
+                            <h3>Execution History</h3>
+                            <table class="task-table">
+                                <thead>
+                                    <tr>
+                                        <th>Task</th>
+                                        <th>Run Time</th>
+                                        <th>Status</th>
+                                        <th>Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-list-body">
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
